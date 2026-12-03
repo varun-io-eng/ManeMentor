@@ -3,143 +3,272 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ManeMentor — Your AI Hair Care Journey Companion</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧔</text></svg>" />
+  <title>ManeMentor — Hair Restoration Journey Companion</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><rect width='40' height='40' rx='10' fill='%231D4B3A'/><text x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='%23F6F3EC'>M</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-  <!-- Animated Background -->
-  <div class="bg-gradient"></div>
-  <div class="bg-particles" id="particles"></div>
-  <div class="bg-grid"></div>
+  <!-- Subtle Paper Texture Overlay -->
+  <div class="paper-grain" aria-hidden="true"></div>
 
   <!-- Header / Navigation -->
   <header class="header">
     <div class="header-inner">
-      <a href="#" class="logo" onclick="showSection('hero')">
-        <div class="logo-icon">
-          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="logoGrad" x1="0" y1="0" x2="40" y2="40">
-                <stop offset="0%" stop-color="#6366f1" />
-                <stop offset="100%" stop-color="#8b5cf6" />
-              </linearGradient>
-            </defs>
-            <circle cx="20" cy="20" r="18" stroke="url(#logoGrad)" stroke-width="2.5" fill="none" />
-            <path d="M14 26 C14 18 16 12 20 10 C24 12 26 18 26 26" stroke="url(#logoGrad)" stroke-width="2" fill="none" stroke-linecap="round" />
-            <path d="M11 24 C11 16 15 10 20 8 C25 10 29 16 29 24" stroke="url(#logoGrad)" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.5" />
+      <a href="#" class="logo" onclick="showSection('hero'); return false;">
+        <div class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="1" y="1" width="34" height="34" rx="9" stroke="currentColor" stroke-width="1.5" />
+            <path d="M10.5 24.5V12.5L18 19.5L25.5 12.5V24.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="18" cy="9.5" r="1.5" fill="#B86A42" />
           </svg>
         </div>
-        <span class="logo-text">Mane<span class="logo-accent">Mentor</span></span>
+        <div class="logo-wordmark">
+          <span class="logo-text">ManeMentor</span>
+          <span class="logo-sub">Man Matters</span>
+        </div>
       </a>
-      <nav class="nav">
+
+      <nav class="nav" aria-label="Primary">
         <button class="nav-btn active" data-section="hero" onclick="showSection('hero')">
-          <span class="nav-icon">🏠</span>Home
+          <span>Overview</span>
         </button>
         <button class="nav-btn" data-section="assess" onclick="showSection('assess')">
-          <span class="nav-icon">🔬</span>Assessment
+          <span>Assessment</span>
         </button>
         <button class="nav-btn" data-section="journey" onclick="showSection('journey')">
-          <span class="nav-icon">📈</span>Journey
+          <span>Journey</span>
         </button>
         <button class="nav-btn" data-section="chat" onclick="showSection('chat')">
-          <span class="nav-icon">💬</span>AI Chat
+          <span>Specialist AI</span>
         </button>
         <button class="nav-btn" data-section="insights" onclick="showSection('insights')">
-          <span class="nav-icon">📊</span>Insights
+          <span>Research</span>
         </button>
       </nav>
-      <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
-        <span></span><span></span><span></span>
-      </button>
+
+      <div class="header-cta">
+        <button class="btn btn-primary btn-sm" onclick="showSection('assess')">
+          <span>Begin Stage Check</span>
+        </button>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle navigation">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
   <!-- Mobile Menu Overlay -->
   <div class="mobile-menu" id="mobileMenu">
-    <button class="nav-btn" onclick="showSection('hero'); toggleMobileMenu()">🏠 Home</button>
-    <button class="nav-btn" onclick="showSection('assess'); toggleMobileMenu()">🔬 Assessment</button>
-    <button class="nav-btn" onclick="showSection('journey'); toggleMobileMenu()">📈 Journey</button>
-    <button class="nav-btn" onclick="showSection('chat'); toggleMobileMenu()">💬 AI Chat</button>
-    <button class="nav-btn" onclick="showSection('insights'); toggleMobileMenu()">📊 Insights</button>
+    <button class="nav-btn active" data-section="hero" onclick="showSection('hero'); toggleMobileMenu()">Overview</button>
+    <button class="nav-btn" data-section="assess" onclick="showSection('assess'); toggleMobileMenu()">Stage Assessment</button>
+    <button class="nav-btn" data-section="journey" onclick="showSection('journey'); toggleMobileMenu()">Journey Tracker</button>
+    <button class="nav-btn" data-section="chat" onclick="showSection('chat'); toggleMobileMenu()">Specialist AI</button>
+    <button class="nav-btn" data-section="insights" onclick="showSection('insights'); toggleMobileMenu()">Customer Research</button>
   </div>
 
-  <!-- ============= HERO SECTION ============= -->
+  <!-- ============= HERO / OVERVIEW SECTION ============= -->
   <section id="hero" class="section section-hero active">
-    <div class="hero-content">
-      <div class="hero-badge">
-        <span class="badge-dot"></span>
-        Powered by Man Matters × Groq AI
-      </div>
-      <h1 class="hero-title">
-        Your Hair Care Journey,<br />
-        <span class="gradient-text">Reimagined with AI</span>
-      </h1>
-      <p class="hero-subtitle">
-        ManeMentor combines personalized stage assessment, real-time progress tracking, 
-        and AI-powered guidance to help you stay consistent, informed, and confident 
-        throughout your hair restoration journey.
-      </p>
-      <div class="hero-actions">
-        <button class="btn btn-primary btn-lg" onclick="showSection('assess')">
-          <span>Start Your Assessment</span>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M5 12h14M12 5l7 7-7 7" />
-          </svg>
-        </button>
-        <button class="btn btn-ghost btn-lg" onclick="showSection('insights')">
-          View Research Insights
-        </button>
+    <div class="hero-wrapper">
+      <div class="hero-grid">
+        <!-- Left Editorial Copy -->
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span>Man Matters &times; Guided Care Protocol</span>
+          </div>
+
+          <h1 class="hero-title">
+            Hair restoration takes <em>sixteen weeks.</em> Most men quit at week three.
+          </h1>
+
+          <p class="hero-subtitle">
+            Between your first kit and visible density lies an uncertain middle. ManeMentor bridges that gap with clinical stage matching, week-by-week shedding clarity, daily habit accountability, and calm 24/7 guidance.
+          </p>
+
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" onclick="showSection('assess')">
+              <span>Take 60-Second Assessment</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </button>
+            <button class="btn btn-outline btn-lg" onclick="showSection('journey')">
+              <span>Explore Journey Tracker</span>
+            </button>
+          </div>
+
+          <div class="hero-trust">
+            <div class="trust-item">
+              <span class="trust-label">Grounded In</span>
+              <span class="trust-value">5 Customer Studies</span>
+            </div>
+            <div class="trust-divider"></div>
+            <div class="trust-item">
+              <span class="trust-label">Protocol Span</span>
+              <span class="trust-value">16-Week Roadmap</span>
+            </div>
+            <div class="trust-divider"></div>
+            <div class="trust-item">
+              <span class="trust-label">Guidance</span>
+              <span class="trust-value">24/7 Specialist AI</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Preview Dossier -->
+        <div class="hero-preview">
+          <div class="dossier-card">
+            <div class="dossier-top">
+              <div>
+                <span class="mono-label">TREATMENT BRIEFING</span>
+                <h3 class="dossier-heading">Stage 1 Care Timeline</h3>
+              </div>
+              <span class="dossier-pill" id="previewPhaseTag">Initial Phase</span>
+            </div>
+
+            <div class="preview-tabs" role="tablist" aria-label="Preview treatment weeks">
+              <button class="preview-tab active" onclick="setHeroPreview(1, this)">Wk 01</button>
+              <button class="preview-tab" onclick="setHeroPreview(3, this)">Wk 03</button>
+              <button class="preview-tab" onclick="setHeroPreview(8, this)">Wk 08</button>
+              <button class="preview-tab" onclick="setHeroPreview(12, this)">Wk 12</button>
+            </div>
+
+            <div class="dossier-body">
+              <div class="dossier-metric-row">
+                <div class="dossier-week-block">
+                  <span class="mono-label">PROGRESS</span>
+                  <div class="dossier-big-num" id="previewPercent">6%</div>
+                </div>
+                <div class="dossier-status-block">
+                  <span class="mono-label">WHAT TO EXPECT</span>
+                  <h4 id="previewTitle">Foundation &amp; Daily Rhythm</h4>
+                  <p id="previewDesc">Establish your evening serum and morning gummy habit. Follicles begin absorbing active nutrients.</p>
+                </div>
+              </div>
+
+              <div class="dossier-alert" id="previewAlert">
+                <div class="dossier-alert-icon">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M12 16v-4M12 8h.01" />
+                  </svg>
+                </div>
+                <div>
+                  <strong id="previewAlertTitle">Clinical Note</strong>
+                  <p id="previewAlertText">Keep your kit beside your toothbrush—pairing it with an existing habit boosts adherence past 85%.</p>
+                </div>
+              </div>
+
+              <div class="dossier-footer-row">
+                <span class="dossier-foot-note">Interactive preview &mdash; open full tracker to log symptoms</span>
+                <button class="text-link" onclick="showSection('journey')">
+                  Open Tracker &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <!-- Feature Cards -->
-      <div class="hero-features">
-        <div class="feature-card" data-aos="1">
-          <div class="feature-icon">🔬</div>
-          <h3>Smart Stage Assessment</h3>
-          <p>AI-powered quiz to identify your exact hair loss stage and get the right kit recommendation</p>
+      <!-- Editorial Feature Index -->
+      <div class="pillars-section">
+        <div class="pillars-header">
+          <span class="mono-label">THE SYSTEM</span>
+          <h2>Four mechanisms designed around real drop-off moments</h2>
         </div>
-        <div class="feature-card" data-aos="2">
-          <div class="feature-icon">📊</div>
-          <h3>Progress Tracking</h3>
-          <p>Week-by-week milestones with shedding alerts and adherence monitoring</p>
-        </div>
-        <div class="feature-card" data-aos="3">
-          <div class="feature-icon">🤖</div>
-          <h3>AI Hair Coach</h3>
-          <p>Chat with ManeMentor AI for instant, personalized hair care guidance 24/7</p>
-        </div>
-        <div class="feature-card" data-aos="4">
-          <div class="feature-icon">🔔</div>
-          <h3>Smart Refill Reminders</h3>
-          <p>Never run out — automated refill scheduling with proactive delivery alerts</p>
+
+        <div class="hero-features">
+          <div class="feature-card" onclick="showSection('assess')">
+            <div class="feature-top">
+              <span class="feature-num">01</span>
+              <div class="feature-svg">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 11l3 3L22 4" />
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                </svg>
+              </div>
+            </div>
+            <h3>Clinical Stage Assessment</h3>
+            <p>A five-point intake quiz that distinguishes Stage 1 from Stage 2 and explains the exact rationale behind your kit.</p>
+            <span class="feature-link">Start check &rarr;</span>
+          </div>
+
+          <div class="feature-card" onclick="showSection('journey')">
+            <div class="feature-top">
+              <span class="feature-num">02</span>
+              <div class="feature-svg">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 3" />
+                </svg>
+              </div>
+            </div>
+            <h3>Week-by-Week Visibility</h3>
+            <p>Proactive warnings before week 2&ndash;4 shedding occurs, paired with daily adherence streaks so progress never feels invisible.</p>
+            <span class="feature-link">View roadmap &rarr;</span>
+          </div>
+
+          <div class="feature-card" onclick="showSection('chat')">
+            <div class="feature-top">
+              <span class="feature-num">03</span>
+              <div class="feature-svg">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                </svg>
+              </div>
+            </div>
+            <h3>Specialist AI Concierge</h3>
+            <p>Immediate, science-backed answers tuned to your current week of treatment—without alarming search-engine rabbit holes.</p>
+            <span class="feature-link">Ask a question &rarr;</span>
+          </div>
+
+          <div class="feature-card" onclick="showSection('journey')">
+            <div class="feature-top">
+              <span class="feature-num">04</span>
+              <div class="feature-svg">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2" />
+                  <path d="M16 2v4M8 2v4M3 10h18" />
+                </svg>
+              </div>
+            </div>
+            <h3>Refill Continuity</h3>
+            <p>Automated reorder scheduling five days ahead of depletion so transit delays never break your therapeutic consistency.</p>
+            <span class="feature-link">Schedule refills &rarr;</span>
+          </div>
         </div>
       </div>
     </div>
-    
-    <!-- Scrolling Stats -->
-    <div class="stats-bar">
-      <div class="stat">
-        <span class="stat-number" data-count="5">0</span>
-        <span class="stat-label">Customer Interviews</span>
-      </div>
-      <div class="stat-divider"></div>
-      <div class="stat">
-        <span class="stat-number" data-count="4">0</span>
-        <span class="stat-label">Key Pain Points Found</span>
-      </div>
-      <div class="stat-divider"></div>
-      <div class="stat">
-        <span class="stat-number" data-count="1">0</span>
-        <span class="stat-label">Core Problem Solved</span>
-      </div>
-      <div class="stat-divider"></div>
-      <div class="stat">
-        <span class="stat-number" data-count="100">0</span>
-        <span class="stat-label stat-percent">% AI-Powered</span>
+
+    <!-- Deep Botanical Proof Band -->
+    <div class="stats-band">
+      <div class="stats-bar">
+        <div class="stat">
+          <div class="stat-val-wrap"><span class="stat-number" data-count="5">0</span></div>
+          <span class="stat-label">Customer Interviews</span>
+          <span class="stat-caption">Stage 1 Hairfall Kit users</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <div class="stat-val-wrap"><span class="stat-number" data-count="80">0</span><span class="stat-unit">%</span></div>
+          <span class="stat-label">Experienced Shedding Panic</span>
+          <span class="stat-caption">Between weeks 2 and 5</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <div class="stat-val-wrap"><span class="stat-number" data-count="60">0</span><span class="stat-unit">%</span></div>
+          <span class="stat-label">Struggled With Adherence</span>
+          <span class="stat-caption">Without daily prompts</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <div class="stat-val-wrap"><span class="stat-number" data-count="16">0</span><span class="stat-unit">wk</span></div>
+          <span class="stat-label">Structured Journey</span>
+          <span class="stat-caption">Guided milestone cadence</span>
+        </div>
       </div>
     </div>
   </section>
@@ -148,50 +277,69 @@
   <section id="assess" class="section">
     <div class="section-container">
       <div class="section-header">
-        <span class="section-tag">Step 1</span>
-        <h2 class="section-title">Hair Loss <span class="gradient-text">Stage Assessment</span></h2>
-        <p class="section-desc">Answer 5 quick questions to determine your hair loss stage and get a personalized kit recommendation with timeline expectations.</p>
+        <span class="section-tag">Step 01 &mdash; Intake</span>
+        <h2 class="section-title">Hair Loss <em>Stage Assessment</em></h2>
+        <p class="section-desc">Answer five concise questions to pinpoint your stage and receive a tailored kit protocol with transparent reasoning.</p>
       </div>
 
       <!-- Assessment Quiz -->
       <div class="quiz-container" id="quizContainer">
+        <div class="quiz-meta-bar">
+          <span class="mono-label" id="quizProgressText">Question 1 of 5</span>
+          <span class="mono-label">Approx. 60 seconds</span>
+        </div>
         <div class="quiz-progress">
           <div class="quiz-progress-bar" id="quizProgressBar" style="width: 20%"></div>
-          <span class="quiz-progress-text" id="quizProgressText">Question 1 of 5</span>
         </div>
 
         <!-- Question 1 -->
         <div class="quiz-question active" data-q="1">
           <div class="question-number">01</div>
-          <h3>How much hair do you typically lose per day?</h3>
-          <p class="question-hint">Check your pillow, shower drain, and comb/brush</p>
+          <h3>How much hair do you typically notice shedding each day?</h3>
+          <p class="question-hint">Consider your pillowcase, shower drain, and comb over the past month.</p>
           <div class="options">
             <label class="option">
               <input type="radio" name="q1" value="1" />
               <div class="option-card">
-                <span class="option-emoji">😌</span>
-                <span class="option-text">Barely noticeable — a few strands here and there</span>
+                <span class="option-index">A</span>
+                <div class="option-copy">
+                  <span class="option-text">Barely noticeable</span>
+                  <span class="option-sub">A few stray strands here and there</span>
+                </div>
+                <span class="option-radio" aria-hidden="true"></span>
               </div>
             </label>
             <label class="option">
               <input type="radio" name="q1" value="2" />
               <div class="option-card">
-                <span class="option-emoji">😐</span>
-                <span class="option-text">Moderate — I notice hair on my pillow and in the shower</span>
+                <span class="option-index">B</span>
+                <div class="option-copy">
+                  <span class="option-text">Moderate shedding</span>
+                  <span class="option-sub">Consistently visible on pillow or in shower</span>
+                </div>
+                <span class="option-radio" aria-hidden="true"></span>
               </div>
             </label>
             <label class="option">
               <input type="radio" name="q1" value="3" />
               <div class="option-card">
-                <span class="option-emoji">😟</span>
-                <span class="option-text">Significant — clumps of hair, visibly thinning areas</span>
+                <span class="option-index">C</span>
+                <div class="option-copy">
+                  <span class="option-text">Significant hair fall</span>
+                  <span class="option-sub">Noticeable clumps and visibly thinning zones</span>
+                </div>
+                <span class="option-radio" aria-hidden="true"></span>
               </div>
             </label>
             <label class="option">
               <input type="radio" name="q1" value="4" />
               <div class="option-card">
-                <span class="option-emoji">😰</span>
-                <span class="option-text">Severe — large bald patches, scalp clearly visible</span>
+                <span class="option-index">D</span>
+                <div class="option-copy">
+                  <span class="option-text">Advanced hair loss</span>
+                  <span class="option-sub">Distinct patches where scalp shows clearly</span>
+                </div>
+                <span class="option-radio" aria-hidden="true"></span>
               </div>
             </label>
           </div>
@@ -200,35 +348,51 @@
         <!-- Question 2 -->
         <div class="quiz-question" data-q="2">
           <div class="question-number">02</div>
-          <h3>How long have you been experiencing hair loss?</h3>
-          <p class="question-hint">Think about when you first noticed changes</p>
+          <h3>How long have you observed these changes?</h3>
+          <p class="question-hint">Think back to when density or hairline shifts first caught your attention.</p>
           <div class="options">
             <label class="option">
               <input type="radio" name="q2" value="1" />
               <div class="option-card">
-                <span class="option-emoji">📅</span>
-                <span class="option-text">Less than 6 months</span>
+                <span class="option-index">A</span>
+                <div class="option-copy">
+                  <span class="option-text">Less than 6 months</span>
+                  <span class="option-sub">Recent onset, early intervention window</span>
+                </div>
+                <span class="option-radio" aria-hidden="true"></span>
               </div>
             </label>
             <label class="option">
               <input type="radio" name="q2" value="2" />
               <div class="option-card">
-                <span class="option-emoji">📆</span>
-                <span class="option-text">6 months to 1 year</span>
+                <span class="option-index">B</span>
+                <div class="option-copy">
+                  <span class="option-text">6 months to 1 year</span>
+                  <span class="option-sub">Gradual progression over recent seasons</span>
+                </div>
+                <span class="option-radio" aria-hidden="true"></span>
               </div>
             </label>
             <label class="option">
               <input type="radio" name="q2" value="3" />
               <div class="option-card">
-                <span class="option-emoji">🗓️</span>
-                <span class="option-text">1 to 3 years</span>
+                <span class="option-index">C</span>
+                <div class="option-copy">
+                  <span class="option-text">1 to 3 years</span>
+                  <span class="option-sub">Established thinning pattern</span>
+                </div>
+                <span class="option-radio" aria-hidden="true"></span>
               </div>
             </label>
             <label class="option">
               <input type="radio" name="q2" value="4" />
               <div class="option-card">
-                <span class="option-emoji">⏰</span>
-                <span class="option-text">More than 3 years</span>
+                <span class="option-index">D</span>
+                <div class="option-copy">
+                  <span class="option-text">More than 3 years</span>
+                  <span class="option-sub">Long-term pattern requiring targeted care</span>
+                </div>
+                <span class="option-radio" aria-hidden="true"></span>
               </div>
             </label>
           </div>
@@ -237,35 +401,51 @@
         <!-- Question 3 -->
         <div class="quiz-question" data-q="3">
           <div class="question-number">03</div>
-          <h3>Is there a family history of hair loss?</h3>
-          <p class="question-hint">Consider both maternal and paternal sides</p>
+          <h3>Is there a family history of pattern hair loss?</h3>
+          <p class="question-hint">Consider close relatives on both your maternal and paternal sides.</p>
           <div class="options">
             <label class="option">
               <input type="radio" name="q3" value="1" />
               <div class="option-card">
-                <span class="option-emoji">🧬</span>
-                <span class="option-text">No family history that I know of</span>
+                <span class="option-index">A</span>
+                <div class="option-copy">
+                  <span class="option-text">No known family history</span>
+                  <span class="option-sub">Likely lifestyle, stress, or nutritional factors</span>
+                </div>
+                <span class="option-radio" aria-hidden="true"></span>
               </div>
             </label>
             <label class="option">
               <input type="radio" name="q3" value="2" />
               <div class="option-card">
-                <span class="option-emoji">👨</span>
-                <span class="option-text">One parent/grandparent had thinning hair</span>
+                <span class="option-index">B</span>
+                <div class="option-copy">
+                  <span class="option-text">One parent or grandparent</span>
+                  <span class="option-sub">Mild genetic predisposition</span>
+                </div>
+                <span class="option-radio" aria-hidden="true"></span>
               </div>
             </label>
             <label class="option">
               <input type="radio" name="q3" value="3" />
               <div class="option-card">
-                <span class="option-emoji">👨‍👦</span>
-                <span class="option-text">Multiple family members have significant hair loss</span>
+                <span class="option-index">C</span>
+                <div class="option-copy">
+                  <span class="option-text">Multiple family members</span>
+                  <span class="option-sub">Moderate genetic predisposition</span>
+                </div>
+                <span class="option-radio" aria-hidden="true"></span>
               </div>
             </label>
             <label class="option">
               <input type="radio" name="q3" value="4" />
               <div class="option-card">
-                <span class="option-emoji">👨‍👦‍👦</span>
-                <span class="option-text">Strong pattern — most male relatives are bald</span>
+                <span class="option-index">D</span>
+                <div class="option-copy">
+                  <span class="option-text">Strong hereditary pattern</span>
+                  <span class="option-sub">Most male relatives show advanced loss</span>
+                </div>
+                <span class="option-radio" aria-hidden="true"></span>
               </div>
             </label>
           </div>
@@ -274,35 +454,51 @@
         <!-- Question 4 -->
         <div class="quiz-question" data-q="4">
           <div class="question-number">04</div>
-          <h3>Where do you primarily notice thinning or hair loss?</h3>
-          <p class="question-hint">Select the area that's most affected</p>
+          <h3>Where is thinning most noticeable right now?</h3>
+          <p class="question-hint">Select the zone that best matches what you see in natural light.</p>
           <div class="options">
             <label class="option">
               <input type="radio" name="q4" value="1" />
               <div class="option-card">
-                <span class="option-emoji">🔲</span>
-                <span class="option-text">Temples / hairline — slight recession</span>
+                <span class="option-index">A</span>
+                <div class="option-copy">
+                  <span class="option-text">Temples or front hairline</span>
+                  <span class="option-sub">Subtle M-shaped recession or corner thinning</span>
+                </div>
+                <span class="option-radio" aria-hidden="true"></span>
               </div>
             </label>
             <label class="option">
               <input type="radio" name="q4" value="2" />
               <div class="option-card">
-                <span class="option-emoji">⭕</span>
-                <span class="option-text">Crown area — thinning on top</span>
+                <span class="option-index">B</span>
+                <div class="option-copy">
+                  <span class="option-text">Crown area</span>
+                  <span class="option-sub">Reduced density at the top/back of the head</span>
+                </div>
+                <span class="option-radio" aria-hidden="true"></span>
               </div>
             </label>
             <label class="option">
               <input type="radio" name="q4" value="3" />
               <div class="option-card">
-                <span class="option-emoji">🔳</span>
-                <span class="option-text">Both temples and crown</span>
+                <span class="option-index">C</span>
+                <div class="option-copy">
+                  <span class="option-text">Both temples and crown</span>
+                  <span class="option-sub">Dual-zone progression</span>
+                </div>
+                <span class="option-radio" aria-hidden="true"></span>
               </div>
             </label>
             <label class="option">
               <input type="radio" name="q4" value="4" />
               <div class="option-card">
-                <span class="option-emoji">⬜</span>
-                <span class="option-text">Widespread — overall thinning across scalp</span>
+                <span class="option-index">D</span>
+                <div class="option-copy">
+                  <span class="option-text">Widespread diffuse thinning</span>
+                  <span class="option-sub">Overall loss of volume across the top scalp</span>
+                </div>
+                <span class="option-radio" aria-hidden="true"></span>
               </div>
             </label>
           </div>
@@ -311,46 +507,62 @@
         <!-- Question 5 -->
         <div class="quiz-question" data-q="5">
           <div class="question-number">05</div>
-          <h3>Have you tried any hair loss treatments before?</h3>
-          <p class="question-hint">This helps us understand your treatment history</p>
+          <h3>What hair care treatments have you tried previously?</h3>
+          <p class="question-hint">Helps tailor active ingredients to your sensitivity and history.</p>
           <div class="options">
             <label class="option">
               <input type="radio" name="q5" value="1" />
               <div class="option-card">
-                <span class="option-emoji">🆕</span>
-                <span class="option-text">No, this is my first time seeking treatment</span>
+                <span class="option-index">A</span>
+                <div class="option-copy">
+                  <span class="option-text">None yet</span>
+                  <span class="option-sub">This is my first structured regimen</span>
+                </div>
+                <span class="option-radio" aria-hidden="true"></span>
               </div>
             </label>
             <label class="option">
               <input type="radio" name="q5" value="2" />
               <div class="option-card">
-                <span class="option-emoji">🧴</span>
-                <span class="option-text">Only over-the-counter shampoos and oils</span>
+                <span class="option-index">B</span>
+                <div class="option-copy">
+                  <span class="option-text">Over-the-counter shampoos &amp; oils</span>
+                  <span class="option-sub">General grooming products without targeted actives</span>
+                </div>
+                <span class="option-radio" aria-hidden="true"></span>
               </div>
             </label>
             <label class="option">
               <input type="radio" name="q5" value="3" />
               <div class="option-card">
-                <span class="option-emoji">💊</span>
-                <span class="option-text">Tried supplements or topical solutions</span>
+                <span class="option-index">C</span>
+                <div class="option-copy">
+                  <span class="option-text">Supplements or cosmetic serums</span>
+                  <span class="option-sub">Biotin, Redensyl, or peptide formulations</span>
+                </div>
+                <span class="option-radio" aria-hidden="true"></span>
               </div>
             </label>
             <label class="option">
               <input type="radio" name="q5" value="4" />
               <div class="option-card">
-                <span class="option-emoji">🏥</span>
-                <span class="option-text">Tried prescription treatments (Minoxidil, Finasteride)</span>
+                <span class="option-index">D</span>
+                <div class="option-copy">
+                  <span class="option-text">Prescription actives</span>
+                  <span class="option-sub">Prior use of Minoxidil or Finasteride</span>
+                </div>
+                <span class="option-radio" aria-hidden="true"></span>
               </div>
             </label>
           </div>
         </div>
 
         <div class="quiz-actions">
-          <button class="btn btn-ghost" id="prevBtn" onclick="prevQuestion()" disabled>
-            ← Previous
+          <button class="btn btn-outline" id="prevBtn" onclick="prevQuestion()" disabled>
+            &larr; Previous
           </button>
           <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">
-            Next →
+            Continue &rarr;
           </button>
         </div>
       </div>
@@ -365,24 +577,26 @@
           </div>
           <div class="results-body">
             <div class="result-section">
-              <h4>🎯 Recommended Kit</h4>
+              <span class="mono-label">RECOMMENDED PROTOCOL</span>
               <div class="kit-name" id="kitName">Stage 1 Hairfall Kit</div>
               <div class="kit-contents" id="kitContents"></div>
             </div>
-            <div class="result-section">
-              <h4>⏱️ Expected Timeline</h4>
-              <p id="kitTimeline"></p>
-            </div>
-            <div class="result-section">
-              <h4>💡 Pro Tips</h4>
-              <ul id="kitTips"></ul>
+            <div class="result-split">
+              <div class="result-section">
+                <span class="mono-label">EXPECTED TIMELINE</span>
+                <p class="timeline-highlight" id="kitTimeline"></p>
+              </div>
+              <div class="result-section">
+                <span class="mono-label">CLINICAL GUIDANCE</span>
+                <ul id="kitTips"></ul>
+              </div>
             </div>
           </div>
           <div class="results-footer">
             <button class="btn btn-primary" onclick="showSection('journey')">
-              Start Your Journey Tracker →
+              Enter Journey Tracker &rarr;
             </button>
-            <button class="btn btn-ghost" onclick="resetQuiz()">
+            <button class="btn btn-outline" onclick="resetQuiz()">
               Retake Assessment
             </button>
           </div>
@@ -395,115 +609,196 @@
   <section id="journey" class="section">
     <div class="section-container">
       <div class="section-header">
-        <span class="section-tag">Step 2</span>
-        <h2 class="section-title">Your Hair <span class="gradient-text">Journey Tracker</span></h2>
-        <p class="section-desc">Track your progress week by week, understand what's normal, and stay motivated throughout your treatment.</p>
+        <span class="section-tag">Step 02 &mdash; Continuity</span>
+        <h2 class="section-title">Your 16-Week <em>Journey Tracker</em></h2>
+        <p class="section-desc">Simulate or track your current treatment week, verify symptoms against clinical expectations, and protect daily adherence.</p>
       </div>
 
       <!-- Journey Dashboard -->
-      <div class="journey-dashboard">
-        <!-- Week Selector -->
-        <div class="week-selector">
-          <label for="weekSlider">Select your current week:</label>
-          <div class="slider-container">
-            <input type="range" id="weekSlider" min="1" max="16" value="1" oninput="updateJourney(this.value)" />
-            <div class="slider-labels">
-              <span>Week 1</span>
-              <span>Week 8</span>
-              <span>Week 16</span>
+      <div class="journey-grid">
+        <!-- Left Column: Controls, Ring, Adherence, Refill -->
+        <div class="journey-col-side">
+          <!-- Progress Ring + Week Scrubber -->
+          <div class="panel-card">
+            <div class="panel-head">
+              <span class="mono-label">CYCLE PROGRESS</span>
+              <span class="week-pill-badge">Week <strong id="currentWeekNum">1</strong> / 16</span>
+            </div>
+
+            <div class="progress-section">
+              <div class="progress-ring-container">
+                <svg class="progress-ring" viewBox="0 0 200 200">
+                  <circle class="progress-ring-bg" cx="100" cy="100" r="85" />
+                  <circle class="progress-ring-fill" id="progressRingFill" cx="100" cy="100" r="85" />
+                </svg>
+                <div class="progress-ring-text">
+                  <span class="progress-percent" id="progressPercent">6%</span>
+                  <span class="progress-label">Complete</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="week-selector-inner">
+              <label for="weekSlider">Adjust current week</label>
+              <div class="slider-container">
+                <input type="range" id="weekSlider" min="1" max="16" value="1" oninput="updateJourney(this.value)" />
+                <div class="slider-labels">
+                  <span>Week 1</span>
+                  <span>Week 8</span>
+                  <span>Week 16</span>
+                </div>
+              </div>
+              <div class="week-quick-pills">
+                <button class="week-chip" onclick="jumpToWeek(1)">W1 Start</button>
+                <button class="week-chip" onclick="jumpToWeek(3)">W3 Shedding</button>
+                <button class="week-chip" onclick="jumpToWeek(8)">W8 First Signs</button>
+                <button class="week-chip" onclick="jumpToWeek(12)">W12 Visible</button>
+              </div>
             </div>
           </div>
-          <div class="current-week-display">
-            <span class="week-number" id="currentWeekNum">1</span>
-            <span class="week-label">Current Week</span>
+
+          <!-- Daily Adherence Tracker -->
+          <div class="panel-card adherence-section">
+            <div class="panel-head">
+              <div>
+                <span class="mono-label">HABIT ACCOUNTABILITY</span>
+                <h4>Daily Adherence This Week</h4>
+              </div>
+            </div>
+            <div class="adherence-grid">
+              <button class="day-btn" data-day="mon" onclick="toggleDay(this)">Mon</button>
+              <button class="day-btn" data-day="tue" onclick="toggleDay(this)">Tue</button>
+              <button class="day-btn" data-day="wed" onclick="toggleDay(this)">Wed</button>
+              <button class="day-btn" data-day="thu" onclick="toggleDay(this)">Thu</button>
+              <button class="day-btn" data-day="fri" onclick="toggleDay(this)">Fri</button>
+              <button class="day-btn" data-day="sat" onclick="toggleDay(this)">Sat</button>
+              <button class="day-btn" data-day="sun" onclick="toggleDay(this)">Sun</button>
+            </div>
+            <div class="adherence-bar">
+              <div class="adherence-fill" id="adherenceFill" style="width: 0%"></div>
+            </div>
+            <p class="adherence-text" id="adherenceText">Mark the days you completed your routine this week</p>
+          </div>
+
+          <!-- Smart Refill Scheduler (connected to /api/refill-reminder) -->
+          <div class="panel-card refill-card">
+            <div class="panel-head">
+              <div>
+                <span class="mono-label">SUPPLY CONTINUITY</span>
+                <h4>Refill Alert Schedule</h4>
+              </div>
+            </div>
+            <p class="refill-sub">Calculated 5 days before depletion so shipping never interrupts your cycle.</p>
+            <div class="refill-form">
+              <div class="form-row">
+                <label for="refillKitSelect">Kit</label>
+                <select id="refillKitSelect">
+                  <option value="Stage 1 Hairfall Kit">Stage 1 Hairfall Kit</option>
+                  <option value="Stage 2 Hairfall Kit">Stage 2 Hairfall Kit</option>
+                  <option value="Stage 3 Advanced Kit">Stage 3 Advanced Kit</option>
+                </select>
+              </div>
+              <div class="form-row-2">
+                <div class="form-row">
+                  <label for="refillStartDate">Started On</label>
+                  <input type="date" id="refillStartDate" />
+                </div>
+                <div class="form-row">
+                  <label for="refillCadence">Cadence</label>
+                  <select id="refillCadence">
+                    <option value="monthly">30 Days</option>
+                    <option value="bimonthly">60 Days</option>
+                  </select>
+                </div>
+              </div>
+              <button class="btn btn-outline btn-full" onclick="calculateRefillSchedule()">
+                Generate Reorder Dates
+              </button>
+            </div>
+            <div class="refill-results hidden" id="refillResults"></div>
           </div>
         </div>
 
-        <!-- Progress Ring -->
-        <div class="progress-section">
-          <div class="progress-ring-container">
-            <svg class="progress-ring" viewBox="0 0 200 200">
-              <circle class="progress-ring-bg" cx="100" cy="100" r="85" />
-              <circle class="progress-ring-fill" id="progressRingFill" cx="100" cy="100" r="85" />
-            </svg>
-            <div class="progress-ring-text">
-              <span class="progress-percent" id="progressPercent">6%</span>
-              <span class="progress-label">Complete</span>
+        <!-- Right Column: Milestone, Symptoms, Alerts, Timeline -->
+        <div class="journey-col-main">
+          <!-- Current Milestone -->
+          <div class="milestone-card" id="milestoneCard">
+            <div class="milestone-top">
+              <div class="milestone-icon" id="milestoneIcon"></div>
+              <span class="mono-label">CURRENT PHASE BRIEFING</span>
+            </div>
+            <h3 class="milestone-title" id="milestoneTitle">Getting Started</h3>
+            <p class="milestone-message" id="milestoneMessage">Your hair journey begins!</p>
+            <div class="milestone-tip" id="milestoneTip">
+              <span class="tip-label">Guidance:</span>
+              <span class="tip-text">Set a daily alarm for your gummies and serum.</span>
             </div>
           </div>
-        </div>
 
-        <!-- Current Milestone -->
-        <div class="milestone-card" id="milestoneCard">
-          <div class="milestone-icon" id="milestoneIcon">🌱</div>
-          <h3 class="milestone-title" id="milestoneTitle">Getting Started</h3>
-          <p class="milestone-message" id="milestoneMessage">Your hair journey begins!</p>
-          <div class="milestone-tip" id="milestoneTip">
-            <span class="tip-label">💡 Tip:</span>
-            <span class="tip-text">Set a daily alarm for your gummies and serum.</span>
-          </div>
-        </div>
-
-        <!-- Symptom Checker -->
-        <div class="symptom-checker">
-          <h4>How are you feeling this week?</h4>
-          <div class="symptom-options">
-            <label class="symptom-option">
-              <input type="checkbox" value="increased_shedding" onchange="checkSymptoms()" />
-              <div class="symptom-card">
-                <span>😟</span>
-                <span>More hair shedding</span>
+          <!-- Symptom Checker -->
+          <div class="symptom-checker">
+            <div class="panel-head">
+              <div>
+                <span class="mono-label">CLINICAL CHECK-IN</span>
+                <h4>What are you observing this week?</h4>
               </div>
-            </label>
-            <label class="symptom-option">
-              <input type="checkbox" value="less_shedding" onchange="checkSymptoms()" />
-              <div class="symptom-card">
-                <span>😊</span>
-                <span>Less shedding</span>
-              </div>
-            </label>
-            <label class="symptom-option">
-              <input type="checkbox" value="new_growth" onchange="checkSymptoms()" />
-              <div class="symptom-card">
-                <span>🌱</span>
-                <span>New baby hairs</span>
-              </div>
-            </label>
-            <label class="symptom-option">
-              <input type="checkbox" value="no_change" onchange="checkSymptoms()" />
-              <div class="symptom-card">
-                <span>😐</span>
-                <span>No change yet</span>
-              </div>
-            </label>
+            </div>
+            <div class="symptom-options">
+              <label class="symptom-option">
+                <input type="checkbox" value="increased_shedding" onchange="checkSymptoms()" />
+                <div class="symptom-card">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3v18M8 17l4 4 4-4" />
+                  </svg>
+                  <span>More shedding</span>
+                </div>
+              </label>
+              <label class="symptom-option">
+                <input type="checkbox" value="less_shedding" onchange="checkSymptoms()" />
+                <div class="symptom-card">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                    <path d="M22 4L12 14.01l-3-3" />
+                  </svg>
+                  <span>Less shedding</span>
+                </div>
+              </label>
+              <label class="symptom-option">
+                <input type="checkbox" value="new_growth" onchange="checkSymptoms()" />
+                <div class="symptom-card">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22v-9" />
+                    <path d="M12 13c0-4 3-7 7-7-1 4-3.5 7-7 7z" />
+                    <path d="M12 15c0-3.5-2.5-6-6-6 1 3.5 3 6 6 6z" />
+                  </svg>
+                  <span>New baby hairs</span>
+                </div>
+              </label>
+              <label class="symptom-option">
+                <input type="checkbox" value="no_change" onchange="checkSymptoms()" />
+                <div class="symptom-card">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M8 12h8" />
+                  </svg>
+                  <span>No change yet</span>
+                </div>
+              </label>
+            </div>
+            <!-- Alerts Area -->
+            <div class="alerts-container" id="alertsContainer"></div>
           </div>
-        </div>
 
-        <!-- Alerts Area -->
-        <div class="alerts-container" id="alertsContainer"></div>
-
-        <!-- Adherence Tracker -->
-        <div class="adherence-section">
-          <h4>Daily Adherence This Week</h4>
-          <div class="adherence-grid">
-            <button class="day-btn" data-day="mon" onclick="toggleDay(this)">Mon</button>
-            <button class="day-btn" data-day="tue" onclick="toggleDay(this)">Tue</button>
-            <button class="day-btn" data-day="wed" onclick="toggleDay(this)">Wed</button>
-            <button class="day-btn" data-day="thu" onclick="toggleDay(this)">Thu</button>
-            <button class="day-btn" data-day="fri" onclick="toggleDay(this)">Fri</button>
-            <button class="day-btn" data-day="sat" onclick="toggleDay(this)">Sat</button>
-            <button class="day-btn" data-day="sun" onclick="toggleDay(this)">Sun</button>
+          <!-- Timeline -->
+          <div class="journey-timeline">
+            <div class="panel-head">
+              <div>
+                <span class="mono-label">FULL PROTOCOL</span>
+                <h4>16-Week Milestone Map</h4>
+              </div>
+            </div>
+            <div class="timeline" id="journeyTimeline"></div>
           </div>
-          <div class="adherence-bar">
-            <div class="adherence-fill" id="adherenceFill" style="width: 0%"></div>
-          </div>
-          <p class="adherence-text" id="adherenceText">Mark the days you used your kit this week</p>
-        </div>
-
-        <!-- Timeline -->
-        <div class="journey-timeline">
-          <h4>Your 16-Week Journey Map</h4>
-          <div class="timeline" id="journeyTimeline"></div>
         </div>
       </div>
     </div>
@@ -513,18 +808,29 @@
   <section id="chat" class="section">
     <div class="section-container">
       <div class="section-header">
-        <span class="section-tag">Step 3</span>
-        <h2 class="section-title">Chat with <span class="gradient-text">ManeMentor AI</span></h2>
-        <p class="section-desc">Get instant, personalized answers about your hair care journey. Powered by Groq AI.</p>
+        <span class="section-tag">Step 03 &mdash; Consultation</span>
+        <h2 class="section-title">Speak with <em>ManeMentor Specialist</em></h2>
+        <p class="section-desc">Calm, evidence-grounded answers tailored to your active treatment week and Man Matters kit.</p>
       </div>
 
       <div class="chat-container">
+        <div class="chat-header-bar">
+          <div class="chat-specialist-info">
+            <div class="specialist-monogram">M</div>
+            <div>
+              <div class="specialist-name">ManeMentor Care Specialist</div>
+              <div class="specialist-status"><span class="status-dot"></span> Online &middot; Context synced to <span id="chatWeekLabel">Week 1</span></div>
+            </div>
+          </div>
+          <span class="mono-label">Groq LLM</span>
+        </div>
+
         <div class="chat-messages" id="chatMessages">
           <div class="chat-message bot">
-            <div class="message-avatar">🤖</div>
+            <div class="message-avatar">M</div>
             <div class="message-content">
               <div class="message-bubble">
-                Hey there! 👋 I'm ManeMentor, your AI hair care companion. I'm here to help you understand your hair care journey, answer questions about your treatment, and keep you motivated. What would you like to know?
+                Welcome. I'm your ManeMentor specialist. Whether you're noticing temporary shedding, wondering when density returns, or calibrating your daily routine, ask anything below.
               </div>
               <div class="message-time">Just now</div>
             </div>
@@ -533,29 +839,29 @@
 
         <!-- Quick Actions -->
         <div class="chat-quick-actions">
-          <button class="quick-btn" onclick="sendQuickMessage('Is shedding in week 3 normal?')">😟 Shedding concerns</button>
-          <button class="quick-btn" onclick="sendQuickMessage('When will I start seeing results?')">⏰ When to expect results</button>
-          <button class="quick-btn" onclick="sendQuickMessage('I keep forgetting to take my gummies. Any tips?')">💊 Adherence tips</button>
-          <button class="quick-btn" onclick="sendQuickMessage('What foods help with hair growth?')">🥗 Diet for hair</button>
-          <button class="quick-btn" onclick="sendQuickMessage('Which stage kit is right for me?')">🎯 Stage guidance</button>
+          <button class="quick-btn" onclick="sendQuickMessage('Is shedding in week 3 normal?')">Shedding in week 3</button>
+          <button class="quick-btn" onclick="sendQuickMessage('When will I start seeing results?')">When results appear</button>
+          <button class="quick-btn" onclick="sendQuickMessage('I keep forgetting to take my gummies. Any tips?')">Building consistency</button>
+          <button class="quick-btn" onclick="sendQuickMessage('What foods help with hair growth?')">Nutrition for hair</button>
+          <button class="quick-btn" onclick="sendQuickMessage('Which stage kit is right for me?')">Stage 1 vs Stage 2</button>
         </div>
 
         <div class="chat-input-area">
           <div class="chat-input-container">
-            <textarea 
-              id="chatInput" 
-              placeholder="Ask ManeMentor anything about your hair care journey..."
+            <textarea
+              id="chatInput"
+              placeholder="Ask about shedding, ingredients, timelines, or daily routine..."
               rows="1"
               onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); sendMessage()}"
               oninput="autoResize(this)"
             ></textarea>
-            <button class="send-btn" onclick="sendMessage()" id="sendBtn">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+            <button class="send-btn" onclick="sendMessage()" id="sendBtn" aria-label="Send message">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14M13 5l7 7-7 7" />
               </svg>
             </button>
           </div>
-          <p class="chat-disclaimer">ManeMentor provides general guidance. For medical advice, consult a dermatologist.</p>
+          <p class="chat-disclaimer">Guidance is educational and grounded in Man Matters protocols. Consult a dermatologist for medical diagnoses.</p>
         </div>
       </div>
     </div>
@@ -565,15 +871,15 @@
   <section id="insights" class="section">
     <div class="section-container">
       <div class="section-header">
-        <span class="section-tag">Research</span>
-        <h2 class="section-title">Customer <span class="gradient-text">Research Insights</span></h2>
-        <p class="section-desc">Key findings from real customer conversations about Man Matters Stage 1 Hairfall Kit.</p>
+        <span class="section-tag">Discovery &mdash; Part 1</span>
+        <h2 class="section-title">Customer <em>Research Insights</em></h2>
+        <p class="section-desc">Synthesized from five in-depth conversations with Man Matters Stage 1 Hairfall Kit customers.</p>
       </div>
 
       <!-- Problem Statement -->
       <div class="insight-hero-card">
         <div class="insight-hero-label">Core Problem Statement</div>
-        <h3>Customers lack structured guidance, progress visibility, and real-time support during their hair care journey — leading to anxiety during the shedding phase, poor treatment adherence, and premature product abandonment before results appear.</h3>
+        <h3>Customers lack structured guidance, progress visibility, and real-time support during their hair care journey &mdash; leading to anxiety during the shedding phase, poor treatment adherence, and premature abandonment before results appear.</h3>
         <div class="insight-hero-stats">
           <div class="ihs">
             <span class="ihs-num">80%</span>
@@ -591,36 +897,40 @@
       </div>
 
       <!-- Customer Cards -->
-      <h3 class="insights-subtitle">Customer Conversations Summary</h3>
+      <div class="section-subhead">
+        <span class="mono-label">FIELD CONVERSATIONS</span>
+        <h3 class="insights-subtitle">Customer Dossiers</h3>
+      </div>
+
       <div class="customer-grid">
         <div class="customer-card">
           <div class="cc-header">
             <div class="cc-avatar">C1</div>
             <div class="cc-info">
-              <h4>Customer 1</h4>
+              <h4>Customer 01</h4>
               <span class="cc-product">Stage 1 Hairfall Kit</span>
             </div>
           </div>
           <div class="cc-body">
             <div class="cc-section">
-              <span class="cc-tag cc-tag-why">Why They Purchased</span>
-              <p>A friend with similar thinning suggested they try it</p>
+              <span class="cc-tag cc-tag-why">Trigger</span>
+              <p>A friend with similar thinning suggested trying it.</p>
             </div>
             <div class="cc-section">
-              <span class="cc-tag cc-tag-like">What They Liked</span>
-              <p>Gummies are simple to take daily; shedding reduced by month 4</p>
+              <span class="cc-tag cc-tag-like">Positive</span>
+              <p>Gummies are simple to take daily; shedding reduced by month 4.</p>
             </div>
             <div class="cc-section">
-              <span class="cc-tag cc-tag-dislike">Pain Point</span>
-              <p>Skipped gummies on hectic days — broke the habit</p>
+              <span class="cc-tag cc-tag-dislike">Friction</span>
+              <p>Skipped gummies on hectic days &mdash; broke the daily habit.</p>
             </div>
             <div class="cc-section">
-              <span class="cc-tag cc-tag-want">What They Want</span>
-              <p>Daily nudges via app or WhatsApp reminders</p>
+              <span class="cc-tag cc-tag-want">Request</span>
+              <p>Daily nudges via app or WhatsApp reminders.</p>
             </div>
           </div>
           <div class="cc-pattern">
-            <span>🔗 Pattern:</span> Adherence & Reminders
+            <span>Pattern:</span> Adherence &amp; Reminders
           </div>
         </div>
 
@@ -628,30 +938,30 @@
           <div class="cc-header">
             <div class="cc-avatar">C2</div>
             <div class="cc-info">
-              <h4>Customer 2</h4>
+              <h4>Customer 02</h4>
               <span class="cc-product">Stage 1 Hairfall Kit</span>
             </div>
           </div>
           <div class="cc-body">
             <div class="cc-section">
-              <span class="cc-tag cc-tag-why">Why They Purchased</span>
-              <p>At 24, kept finding more hair on pillow; wanted to avoid prescription drugs</p>
+              <span class="cc-tag cc-tag-why">Trigger</span>
+              <p>At 24, kept finding hair on pillow; wanted a non-prescription start.</p>
             </div>
             <div class="cc-section">
-              <span class="cc-tag cc-tag-like">What They Liked</span>
-              <p>Hair fall eased after ~10 weeks; gummies taste nice</p>
+              <span class="cc-tag cc-tag-like">Positive</span>
+              <p>Hair fall eased after ~10 weeks; gummies taste pleasant.</p>
             </div>
             <div class="cc-section">
-              <span class="cc-tag cc-tag-dislike">Pain Point</span>
-              <p>No visible change for first 5 weeks — almost gave up entirely</p>
+              <span class="cc-tag cc-tag-dislike">Friction</span>
+              <p>No visible change for first 5 weeks &mdash; almost gave up entirely.</p>
             </div>
             <div class="cc-section">
-              <span class="cc-tag cc-tag-want">What They Want</span>
-              <p>A progress tracker showing whether it's working before day 90</p>
+              <span class="cc-tag cc-tag-want">Request</span>
+              <p>A progress tracker showing whether it works before day 90.</p>
             </div>
           </div>
           <div class="cc-pattern">
-            <span>🔗 Pattern:</span> Slow-Results Anxiety
+            <span>Pattern:</span> Slow-Results Anxiety
           </div>
         </div>
 
@@ -659,30 +969,30 @@
           <div class="cc-header">
             <div class="cc-avatar">C3</div>
             <div class="cc-info">
-              <h4>Customer 3</h4>
+              <h4>Customer 03</h4>
               <span class="cc-product">Stage 1 Hairfall Kit</span>
             </div>
           </div>
           <div class="cc-body">
             <div class="cc-section">
-              <span class="cc-tag cc-tag-why">Why They Purchased</span>
-              <p>Baldness runs in family; wanted to get ahead of it early</p>
+              <span class="cc-tag cc-tag-why">Trigger</span>
+              <p>Baldness runs in family; wanted to get ahead of thinning early.</p>
             </div>
             <div class="cc-section">
-              <span class="cc-tag cc-tag-like">What They Liked</span>
-              <p>Noticeably fewer strands in the shower drain</p>
+              <span class="cc-tag cc-tag-like">Positive</span>
+              <p>Noticeably fewer strands collecting in the shower drain.</p>
             </div>
             <div class="cc-section">
-              <span class="cc-tag cc-tag-dislike">Pain Point</span>
-              <p>Shedding in week 3 was temporary but really alarming</p>
+              <span class="cc-tag cc-tag-dislike">Friction</span>
+              <p>Temporary shedding in week 3 was genuinely alarming.</p>
             </div>
             <div class="cc-section">
-              <span class="cc-tag cc-tag-want">What They Want</span>
-              <p>Upfront heads-up that short-term shedding is normal</p>
+              <span class="cc-tag cc-tag-want">Request</span>
+              <p>Upfront heads-up that short-term shedding is expected.</p>
             </div>
           </div>
           <div class="cc-pattern">
-            <span>🔗 Pattern:</span> Shedding Anxiety
+            <span>Pattern:</span> Shedding Anxiety
           </div>
         </div>
 
@@ -690,30 +1000,30 @@
           <div class="cc-header">
             <div class="cc-avatar">C4</div>
             <div class="cc-info">
-              <h4>Customer 4</h4>
+              <h4>Customer 04</h4>
               <span class="cc-product">Stage 1 Hairfall Kit</span>
             </div>
           </div>
           <div class="cc-body">
             <div class="cc-section">
-              <span class="cc-tag cc-tag-why">Why They Purchased</span>
-              <p>Didn't want to risk side effects of Minoxidil or Finasteride</p>
+              <span class="cc-tag cc-tag-why">Trigger</span>
+              <p>Wanted to avoid side effects of Minoxidil or Finasteride.</p>
             </div>
             <div class="cc-section">
-              <span class="cc-tag cc-tag-like">What They Liked</span>
-              <p>Zero side effects; hair looks slightly fuller after 3 months</p>
+              <span class="cc-tag cc-tag-like">Positive</span>
+              <p>Zero side effects; hair looks slightly fuller after 3 months.</p>
             </div>
             <div class="cc-section">
-              <span class="cc-tag cc-tag-dislike">Pain Point</span>
-              <p>Couldn't tell if they were Stage 1 or Stage 2</p>
+              <span class="cc-tag cc-tag-dislike">Friction</span>
+              <p>Couldn't self-determine if they were Stage 1 or Stage 2.</p>
             </div>
             <div class="cc-section">
-              <span class="cc-tag cc-tag-want">What They Want</span>
-              <p>A clear stage check explaining why a particular kit is suggested</p>
+              <span class="cc-tag cc-tag-want">Request</span>
+              <p>A clear stage check explaining why a particular kit is suggested.</p>
             </div>
           </div>
           <div class="cc-pattern">
-            <span>🔗 Pattern:</span> Staging Confusion
+            <span>Pattern:</span> Staging Confusion
           </div>
         </div>
 
@@ -721,67 +1031,77 @@
           <div class="cc-header">
             <div class="cc-avatar">C5</div>
             <div class="cc-info">
-              <h4>Customer 5</h4>
+              <h4>Customer 05</h4>
               <span class="cc-product">Stage 1 Hairfall Kit</span>
             </div>
           </div>
           <div class="cc-body">
             <div class="cc-section">
-              <span class="cc-tag cc-tag-why">Why They Purchased</span>
-              <p>Stressful new job and erratic sleep taking a toll on hair</p>
+              <span class="cc-tag cc-tag-why">Trigger</span>
+              <p>Stressful new job and erratic sleep taking a toll on density.</p>
             </div>
             <div class="cc-section">
-              <span class="cc-tag cc-tag-like">What They Liked</span>
-              <p>Shedding dropped; shampoo has a pleasant scent</p>
+              <span class="cc-tag cc-tag-like">Positive</span>
+              <p>Shedding dropped; shampoo has a clean, pleasant scent.</p>
             </div>
             <div class="cc-section">
-              <span class="cc-tag cc-tag-dislike">Pain Point</span>
-              <p>Refill took 12 days to arrive — supply ran out</p>
+              <span class="cc-tag cc-tag-dislike">Friction</span>
+              <p>Refill took 12 days to arrive &mdash; supply ran out mid-cycle.</p>
             </div>
             <div class="cc-section">
-              <span class="cc-tag cc-tag-want">What They Want</span>
-              <p>Quicker delivery with proactive shipment updates</p>
+              <span class="cc-tag cc-tag-want">Request</span>
+              <p>Quicker delivery alongside proactive shipment updates.</p>
             </div>
           </div>
           <div class="cc-pattern">
-            <span>🔗 Pattern:</span> Delivery Delays
+            <span>Pattern:</span> Delivery Delays
           </div>
         </div>
       </div>
 
       <!-- Pattern Analysis -->
-      <h3 class="insights-subtitle">Pattern Analysis</h3>
+      <div class="section-subhead">
+        <span class="mono-label">SYNTHESIS</span>
+        <h3 class="insights-subtitle">Pattern Analysis</h3>
+      </div>
+
       <div class="patterns-grid">
         <div class="pattern-card pattern-primary">
-          <div class="pattern-rank">#1</div>
+          <div class="pattern-rank">01</div>
           <div class="pattern-content">
-            <h4>Journey Anxiety & Lack of Progress Visibility</h4>
-            <p>4 out of 5 customers experienced anxiety about whether the treatment was working. The combination of temporary shedding, slow visible results, and no way to track progress created a dangerous "should I quit?" moment around weeks 3–5.</p>
-            <div class="pattern-customers">Customers: C1, C2, C3, C4</div>
+            <div class="pattern-head-row">
+              <h4>Journey Anxiety &amp; Lack of Progress Visibility</h4>
+              <span class="pattern-badge">Primary Root Cause</span>
+            </div>
+            <p>4 out of 5 customers experienced anxiety about whether the treatment was working. Temporary shedding, slow early changes, and zero progress signals created a critical abandonment window around weeks 3&ndash;5.</p>
+            <div class="pattern-customers">Observed in: C1, C2, C3, C4</div>
           </div>
         </div>
+
         <div class="pattern-card">
-          <div class="pattern-rank">#2</div>
+          <div class="pattern-rank">02</div>
           <div class="pattern-content">
             <h4>Poor Treatment Adherence</h4>
-            <p>Customers struggle to maintain daily consistency, especially during busy periods. Without reminders or accountability, they skip doses which delays results further.</p>
-            <div class="pattern-customers">Customers: C1, C2</div>
+            <p>Customers struggle to sustain daily consistency during demanding weeks. Without lightweight accountability, skipped doses compound and push visible results even further out.</p>
+            <div class="pattern-customers">Observed in: C1, C2</div>
           </div>
         </div>
+
         <div class="pattern-card">
-          <div class="pattern-rank">#3</div>
+          <div class="pattern-rank">03</div>
           <div class="pattern-content">
-            <h4>Stage Confusion & Kit Mismatch Fear</h4>
-            <p>Customers can't self-assess their hair loss stage, leading to fear of using the wrong kit and getting suboptimal results.</p>
-            <div class="pattern-customers">Customers: C4</div>
+            <h4>Stage Confusion &amp; Kit Mismatch Fear</h4>
+            <p>Without structured assessment, customers cannot confidently distinguish Stage 1 from Stage 2, creating hesitation around whether their kit matches their hair loss severity.</p>
+            <div class="pattern-customers">Observed in: C4</div>
           </div>
         </div>
+
         <div class="pattern-card">
-          <div class="pattern-rank">#4</div>
+          <div class="pattern-rank">04</div>
           <div class="pattern-content">
-            <h4>Supply Chain & Refill Disruption</h4>
-            <p>Late refills break treatment consistency, undermining the very adherence the product depends on.</p>
-            <div class="pattern-customers">Customers: C5</div>
+            <h4>Supply Chain &amp; Refill Disruption</h4>
+            <p>Delayed refills interrupt daily usage at the exact moment consistency determines efficacy, turning logistics friction into treatment drop-off.</p>
+            <div class="pattern-customers">Observed in: C5</div>
           </div>
         </div>
       </div>
@@ -789,41 +1109,41 @@
       <!-- Solution Explanation -->
       <div class="solution-card">
         <div class="solution-header">
-          <span class="solution-badge">✨ Our Solution</span>
-          <h3>ManeMentor — AI-Powered Hair Care Journey Companion</h3>
+          <span class="solution-badge">Architecture</span>
+          <h3>Why Solving Journey Anxiety Unlocks Everything Else</h3>
         </div>
         <div class="solution-body">
-          <p><strong>Why this problem over others:</strong> Journey anxiety and lack of progress visibility is the root cause that amplifies every other problem. When customers can't see if the treatment works, they skip doses (worsening adherence), panic at normal shedding (increasing churn), and abandon treatment before results appear (wasting their investment). Solving this one problem creates a cascading positive effect on all others.</p>
+          <p>Journey anxiety acts as a multiplier across every other friction point. When customers lack clarity on whether their regimen is working, they lose motivation to take daily doses, misinterpret normal shedding as failure, and abandon treatment just before results surface. Addressing visibility creates a compounding retention effect.</p>
           <div class="solution-features">
             <div class="sf">
-              <div class="sf-icon">🔬</div>
+              <span class="sf-num">01</span>
               <h5>Smart Stage Assessment</h5>
-              <p>Eliminates staging confusion with a guided quiz that explains the reasoning behind each recommendation</p>
+              <p>Eliminates staging doubt through a five-question intake that clarifies why a specific kit fits.</p>
             </div>
             <div class="sf">
-              <div class="sf-icon">📊</div>
+              <span class="sf-num">02</span>
               <h5>Week-by-Week Progress Map</h5>
-              <p>Shows customers exactly where they are, what's normal at this stage, and what to expect next — eliminating the "is it working?" anxiety</p>
+              <p>Replaces the week 3&ndash;8 "dead zone" with clear milestones, expected changes, and visual continuity.</p>
             </div>
             <div class="sf">
-              <div class="sf-icon">⚠️</div>
+              <span class="sf-num">03</span>
               <h5>Proactive Shedding Alerts</h5>
-              <p>Warns customers about the shedding phase BEFORE it happens, with science-backed reassurance</p>
+              <p>Normalizes weeks 2&ndash;4 follicle turnover before anxiety sets in, backed by calm clinical framing.</p>
             </div>
             <div class="sf">
-              <div class="sf-icon">🤖</div>
-              <h5>AI Hair Coach</h5>
-              <p>24/7 Groq-powered AI assistant that answers questions instantly, reducing support tickets and customer anxiety</p>
+              <span class="sf-num">04</span>
+              <h5>24/7 Specialist AI</h5>
+              <p>Answers late-night questions instantaneously, reducing support friction and panic-driven churn.</p>
             </div>
             <div class="sf">
-              <div class="sf-icon">✅</div>
-              <h5>Adherence Tracking</h5>
-              <p>Daily check-in system with weekly adherence scores and gentle nudges to maintain consistency</p>
+              <span class="sf-num">05</span>
+              <h5>Daily Habit Loop</h5>
+              <p>Tracks seven-day adherence with encouraging feedback to reinforce consistent dosing.</p>
             </div>
             <div class="sf">
-              <div class="sf-icon">🔔</div>
-              <h5>Smart Refill Scheduling</h5>
-              <p>Proactive refill reminders 5 days before running out, preventing supply gaps</p>
+              <span class="sf-num">06</span>
+              <h5>Refill Continuity</h5>
+              <p>Schedules reorder alerts five days ahead of depletion so treatment never pauses mid-cycle.</p>
             </div>
           </div>
         </div>
@@ -835,31 +1155,30 @@
   <footer class="footer">
     <div class="footer-inner">
       <div class="footer-brand">
-        <span class="logo-text">Mane<span class="logo-accent">Mentor</span></span>
-        <p>AI-Powered Hair Care Journey Companion</p>
-        <p class="footer-sub">Built for Man Matters (Mosaic) • Powered by Groq AI</p>
+        <span class="logo-text">ManeMentor</span>
+        <p>Guided Hair Restoration Companion for Man Matters</p>
+        <p class="footer-sub">Mosaic Wellness Case Study &middot; Powered by Groq</p>
       </div>
       <div class="footer-links">
-        <h5>Features</h5>
-        <a href="#" onclick="showSection('assess')">Stage Assessment</a>
-        <a href="#" onclick="showSection('journey')">Journey Tracker</a>
-        <a href="#" onclick="showSection('chat')">AI Chat</a>
-        <a href="#" onclick="showSection('insights')">Research Insights</a>
+        <h5>Experience</h5>
+        <a href="#" onclick="showSection('assess'); return false;">Stage Assessment</a>
+        <a href="#" onclick="showSection('journey'); return false;">Journey Tracker</a>
+        <a href="#" onclick="showSection('chat'); return false;">Specialist AI</a>
+        <a href="#" onclick="showSection('insights'); return false;">Customer Research</a>
       </div>
       <div class="footer-links">
-        <h5>About</h5>
-        <a href="#">Brand: Man Matters</a>
-        <a href="#">Product: Stage 1 Hairfall Kit</a>
-        <a href="#">5 Customer Interviews</a>
-        <a href="#">Built with Groq AI</a>
+        <h5>Foundation</h5>
+        <span>Brand: Man Matters</span>
+        <span>Focus: Stage 1 Hairfall Kit</span>
+        <span>5 Customer Interviews</span>
+        <span>16-Week Protocol</span>
       </div>
     </div>
     <div class="footer-bottom">
-      <p>© 2026 ManeMentor — Crafted as a technology-driven solution for Mosaic Brands</p>
+      <p>&copy; 2026 ManeMentor &mdash; Designed for Mosaic Brands</p>
     </div>
   </footer>
 
   <script src="js/app.js"></script>
 </body>
 </html>
-

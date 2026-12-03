@@ -2,15 +2,11 @@
    ManeMentor — Application Logic
    ============================================ */
 
-// =========================================
-// INITIALIZATION
-// =========================================
-
 document.addEventListener('DOMContentLoaded', () => {
-  initParticles();
   initProgressRing();
   initTimeline();
   animateStats();
+  initRefillDefaults();
 });
 
 // =========================================
@@ -18,17 +14,14 @@ document.addEventListener('DOMContentLoaded', () => {
 // =========================================
 
 function showSection(sectionId) {
-  // Hide all sections
   document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-  
-  // Show target section
+
   const target = document.getElementById(sectionId);
   if (target) {
     target.classList.add('active');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  // Update nav
   document.querySelectorAll('.nav-btn[data-section]').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.section === sectionId);
   });
@@ -39,23 +32,67 @@ function toggleMobileMenu() {
 }
 
 // =========================================
-// PARTICLE SYSTEM
+// HERO INTERACTIVE PREVIEW DOSSIER
 // =========================================
 
-function initParticles() {
-  const container = document.getElementById('particles');
-  const count = 30;
-  
-  for (let i = 0; i < count; i++) {
-    const particle = document.createElement('div');
-    particle.className = 'particle';
-    particle.style.left = Math.random() * 100 + '%';
-    particle.style.width = (Math.random() * 4 + 1) + 'px';
-    particle.style.height = particle.style.width;
-    particle.style.animationDelay = Math.random() * 15 + 's';
-    particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
-    container.appendChild(particle);
+const heroPreviews = {
+  1: {
+    phase: 'Initial Phase',
+    warning: false,
+    percent: '6%',
+    title: 'Foundation & Daily Rhythm',
+    desc: 'Establish your evening serum and morning gummy habit. Follicles begin absorbing active nutrients.',
+    alertTitle: 'Clinical Note',
+    alertText: 'Keep your kit beside your toothbrush—pairing it with an existing habit boosts adherence past 85%.'
+  },
+  3: {
+    phase: 'Shedding Window',
+    warning: true,
+    percent: '19%',
+    title: 'Temporary Follicle Turnover',
+    desc: 'Weak, resting hairs release so stronger strands can emerge. Many men mistake this for failure and quit here.',
+    alertTitle: 'Expect This In Week 3',
+    alertText: 'Short-term shedding is a healthy signal of follicular renewal—not regression. Stay on schedule.'
+  },
+  8: {
+    phase: 'Stabilization',
+    warning: false,
+    percent: '50%',
+    title: 'Early Density Signals',
+    desc: 'Daily fall typically slows in the shower drain and on your pillow. Fine vellus hairs begin surfacing.',
+    alertTitle: 'Checkpoint',
+    alertText: 'Compare a natural-light crown photo from Day 1 against today to spot subtle coverage gains.'
+  },
+  12: {
+    phase: 'Visible Progress',
+    warning: false,
+    percent: '75%',
+    title: 'Measurable Thickness',
+    desc: 'Consistent routines compound here. Hair shafts feel fuller and shedding settles into a steady baseline.',
+    alertTitle: 'Continuity',
+    alertText: 'Keep an uninterrupted supply—refill alerts trigger 5 days before depletion to prevent gaps.'
   }
+};
+
+function setHeroPreview(week, btn) {
+  const data = heroPreviews[week];
+  if (!data) return;
+
+  document.querySelectorAll('.preview-tab').forEach(t => t.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+
+  const pill = document.getElementById('previewPhaseTag');
+  const alertBox = document.getElementById('previewAlert');
+
+  pill.textContent = data.phase;
+  pill.classList.toggle('is-warning', data.warning);
+  alertBox.classList.toggle('is-copper', data.warning);
+
+  document.getElementById('previewPercent').textContent = data.percent;
+  document.getElementById('previewTitle').textContent = data.title;
+  document.getElementById('previewDesc').textContent = data.desc;
+  document.getElementById('previewAlertTitle').textContent = data.alertTitle;
+  document.getElementById('previewAlertText').textContent = data.alertText;
 }
 
 // =========================================
@@ -64,24 +101,24 @@ function initParticles() {
 
 function animateStats() {
   const counters = document.querySelectorAll('.stat-number[data-count]');
-  
+
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         const el = entry.target;
-        const target = parseInt(el.dataset.count);
+        const target = parseInt(el.dataset.count, 10);
         animateCount(el, target);
         observer.unobserve(el);
       }
     });
-  }, { threshold: 0.5 });
+  }, { threshold: 0.4 });
 
   counters.forEach(c => observer.observe(c));
 }
 
 function animateCount(el, target) {
   let current = 0;
-  const step = target / 40;
+  const step = Math.max(1, target / 32);
   const timer = setInterval(() => {
     current += step;
     if (current >= target) {
@@ -89,7 +126,7 @@ function animateCount(el, target) {
       clearInterval(timer);
     }
     el.textContent = Math.round(current);
-  }, 30);
+  }, 28);
 }
 
 // =========================================
@@ -102,16 +139,15 @@ const totalQuestions = 5;
 function nextQuestion() {
   const currentQ = document.querySelector(`.quiz-question[data-q="${currentQuestion}"]`);
   const selected = currentQ.querySelector('input:checked');
-  
+
   if (!selected) {
-    // Briefly shake the options to hint they need to select
     const options = currentQ.querySelector('.options');
     options.style.animation = 'none';
-    options.offsetHeight; // Trigger reflow
-    options.style.animation = 'shake 0.5s ease';
+    options.offsetHeight;
+    options.style.animation = 'shake 0.45s ease';
     return;
   }
-  
+
   if (currentQuestion < totalQuestions) {
     currentQuestion++;
     updateQuizUI();
@@ -128,94 +164,112 @@ function prevQuestion() {
 }
 
 function updateQuizUI() {
-  // Show current question
   document.querySelectorAll('.quiz-question').forEach(q => q.classList.remove('active'));
   document.querySelector(`.quiz-question[data-q="${currentQuestion}"]`).classList.add('active');
-  
-  // Update progress
+
   const progress = (currentQuestion / totalQuestions) * 100;
   document.getElementById('quizProgressBar').style.width = progress + '%';
   document.getElementById('quizProgressText').textContent = `Question ${currentQuestion} of ${totalQuestions}`;
-  
-  // Update buttons
+
   document.getElementById('prevBtn').disabled = currentQuestion === 1;
-  document.getElementById('nextBtn').textContent = currentQuestion === totalQuestions ? 'Get Results →' : 'Next →';
+  document.getElementById('nextBtn').textContent = currentQuestion === totalQuestions ? 'View Protocol →' : 'Continue →';
 }
 
 async function submitQuiz() {
   const answers = [];
   for (let i = 1; i <= totalQuestions; i++) {
     const selected = document.querySelector(`input[name="q${i}"]:checked`);
-    answers.push(selected ? parseInt(selected.value) : 0);
+    answers.push(selected ? parseInt(selected.value, 10) : 0);
   }
-  
+
   try {
     const res = await fetch('/api/assess', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ answers })
     });
+    if (!res.ok) throw new Error('Assessment API error');
     const data = await res.json();
     showResults(data);
   } catch (err) {
-    // Offline fallback — compute locally
     const score = answers.reduce((a, b) => a + b, 0);
     const stages = {
       stage1: {
-        name: "Stage 1 – Early Thinning",
-        description: "Minor hair fall, slight thinning around the temples. This is the best time to act.",
-        recommendedKit: "Stage 1 Hairfall Kit",
-        kitContents: ["Biotin Hair Gummies (60 count)", "Anti-Hairfall Shampoo (200ml)", "Scalp Serum with Redensyl (50ml)"],
-        timeline: "8–16 weeks for noticeable improvement",
-        tips: ["Take gummies daily at the same time", "Massage scalp serum for 2 minutes before bed", "Use shampoo 3–4 times per week", "Track progress with weekly photos"]
+        name: 'Stage 1 – Early Thinning',
+        description: 'Minor hair fall with subtle temple or density shifts. This is the optimal window for non-prescription intervention.',
+        recommendedKit: 'Stage 1 Hairfall Kit',
+        kitContents: ['Biotin Hair Gummies (60 count)', 'Anti-Hairfall Shampoo (200ml)', 'Scalp Serum with Redensyl (50ml)'],
+        timeline: '8–16 weeks for noticeable density and reduced fall',
+        tips: [
+          'Take gummies at the same hour daily',
+          'Massage scalp serum for 2 minutes before bed',
+          'Use shampoo 3–4 times weekly',
+          'Log weekly photos in natural overhead light'
+        ]
       },
       stage2: {
-        name: "Stage 2 – Moderate Thinning",
-        description: "Noticeable thinning on crown and temples, visible scalp in some areas.",
-        recommendedKit: "Stage 2 Hairfall Kit",
-        kitContents: ["Biotin Hair Gummies (60 count)", "Minoxidil 5% Topical Solution (60ml)", "Anti-Hairfall Shampoo (200ml)", "DHT Blocker Supplement"],
-        timeline: "12–24 weeks for visible improvement",
-        tips: ["Apply Minoxidil on dry scalp twice daily", "Be consistent — skipping days delays results", "Temporary shedding in weeks 2–4 is normal", "Take DHT blocker with meals"]
+        name: 'Stage 2 – Moderate Thinning',
+        description: 'Noticeable thinning across the crown and temples with emerging scalp visibility.',
+        recommendedKit: 'Stage 2 Hairfall Kit',
+        kitContents: ['Biotin Hair Gummies (60 count)', 'Minoxidil 5% Topical Solution (60ml)', 'Anti-Hairfall Shampoo (200ml)', 'DHT Blocker Supplement'],
+        timeline: '12–24 weeks for visible regrowth and thickening',
+        tips: [
+          'Apply Minoxidil onto a clean, dry scalp twice daily',
+          'Consistency drives outcomes—avoid skipped applications',
+          'Expect brief shedding between weeks 2 and 4',
+          'Take DHT support alongside a meal'
+        ]
       },
       stage3: {
-        name: "Stage 3 – Advanced Thinning",
-        description: "Significant hair loss with clearly visible scalp.",
-        recommendedKit: "Stage 3 Advanced Kit",
-        kitContents: ["Finasteride 1mg (prescription)", "Minoxidil 5% (60ml)", "Biotin Gummies (60 count)", "Derma Roller (0.5mm)", "Anti-Hairfall Shampoo (200ml)"],
-        timeline: "16–32 weeks with consistent use",
-        tips: ["Consult a dermatologist before starting Finasteride", "Use derma roller once a week", "Do not apply Minoxidil right after derma rolling", "Patience is key for advanced stages"]
+        name: 'Stage 3 – Advanced Thinning',
+        description: 'Established hair loss with clearly visible scalp areas requiring clinical-grade support.',
+        recommendedKit: 'Stage 3 Advanced Kit',
+        kitContents: ['Finasteride 1mg (prescription)', 'Minoxidil 5% (60ml)', 'Biotin Gummies (60 count)', 'Derma Roller (0.5mm)', 'Anti-Hairfall Shampoo (200ml)'],
+        timeline: '16–32 weeks with disciplined daily adherence',
+        tips: [
+          'Consult a Man Matters dermatologist before starting Finasteride',
+          'Use the derma roller gently once per week',
+          'Wait 24 hours after derma rolling before applying Minoxidil',
+          'Track progress monthly rather than day-to-day'
+        ]
       }
     };
-    
-    let stage = score <= 8 ? stages.stage1 : score <= 15 ? stages.stage2 : stages.stage3;
+
+    const stage = score <= 8 ? stages.stage1 : score <= 15 ? stages.stage2 : stages.stage3;
     showResults({ stage, score });
   }
 }
 
 function showResults(data) {
   const { stage } = data;
-  
+
   document.getElementById('quizContainer').style.display = 'none';
   document.getElementById('resultsContainer').classList.remove('hidden');
-  
+
   document.getElementById('resultsBadge').textContent = stage.name.split('–')[0].trim();
   document.getElementById('resultsTitle').textContent = stage.name;
   document.getElementById('resultsDesc').textContent = stage.description;
   document.getElementById('kitName').textContent = stage.recommendedKit;
   document.getElementById('kitTimeline').textContent = stage.timeline;
-  
+
   const contentsEl = document.getElementById('kitContents');
-  contentsEl.innerHTML = stage.kitContents.map(item => 
+  contentsEl.innerHTML = stage.kitContents.map(item =>
     `<div class="kit-item">${item}</div>`
   ).join('');
-  
+
   const tipsEl = document.getElementById('kitTips');
   tipsEl.innerHTML = stage.tips.map(tip => `<li>${tip}</li>`).join('');
+
+  // Sync recommended kit with refill scheduler
+  const refillSelect = document.getElementById('refillKitSelect');
+  if (refillSelect && stage.recommendedKit) {
+    refillSelect.value = stage.recommendedKit;
+  }
 }
 
 function resetQuiz() {
   currentQuestion = 1;
-  document.querySelectorAll('.quiz-question input').forEach(i => i.checked = false);
+  document.querySelectorAll('.quiz-question input').forEach(i => (i.checked = false));
   document.getElementById('quizContainer').style.display = 'block';
   document.getElementById('resultsContainer').classList.add('hidden');
   updateQuizUI();
@@ -225,23 +279,32 @@ function resetQuiz() {
 // JOURNEY TRACKER
 // =========================================
 
+const milestoneIcons = {
+  seed: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-9"/><path d="M12 13c0-4 3-7 7-7-1 4-3.5 7-7 7z"/><path d="M12 15c0-3.5-2.5-6-6-6 1 3.5 3 6 6 6z"/></svg>`,
+  rhythm: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>`,
+  cycle: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>`,
+  shield: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+  clock: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,
+  trend: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg>`,
+  check: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>`
+};
+
 const milestones = [
-  { week: 1, title: "Getting Started", message: "Your hair journey begins! Focus on building the daily habit.", icon: "🌱", tip: "Set a daily alarm for your gummies and serum." },
-  { week: 2, title: "Building Consistency", message: "You're building a routine. Some temporary shedding is completely normal.", icon: "📅", tip: "This shedding means the treatment is working — old weak hairs are making way for new stronger ones." },
-  { week: 3, title: "Shedding Phase", message: "⚠️ You may notice more hair fall this week. Don't panic — this is a well-documented part of the treatment cycle.", icon: "🔄", tip: "Think of it like pruning a plant. The weak hairs shed to make room for healthier growth." },
-  { week: 4, title: "Past the Hump", message: "The initial shedding typically subsides around now. Stay consistent!", icon: "💪", tip: "If shedding continues beyond week 5, reach out to our support team." },
-  { week: 6, title: "Patience Period", message: "Hair grows ~1cm per month. The products are working beneath the surface.", icon: "⏳", tip: "Take a photo now. Compare it with your Day 1 photo to spot subtle changes." },
-  { week: 8, title: "First Signs", message: "Many users start noticing reduced hair fall and baby hairs around now.", icon: "🌿", tip: "Check your pillow and shower drain — less hair there is a great sign!" },
-  { week: 10, title: "Momentum Building", message: "Your hair follicles are responding. Keep the routine rock-solid.", icon: "📈", tip: "Now is NOT the time to skip doses. Consistency is everything." },
-  { week: 12, title: "Visible Progress", message: "🎉 This is where most users see clear improvement. Time to celebrate!", icon: "🎯", tip: "Compare your Week 1 photo with today. You'll likely see a real difference." },
-  { week: 16, title: "Strong Results", message: "Your hair is significantly stronger and fuller. The journey is paying off.", icon: "🏆", tip: "Consider setting up auto-refill so you never miss a shipment." }
+  { week: 1, title: 'Getting Started', message: 'Your protocol begins. Focus purely on locking in a repeatable daily routine.', iconKey: 'seed', tip: 'Set a daily phone reminder for your gummies and evening scalp serum.' },
+  { week: 2, title: 'Building Consistency', message: 'Your scalp is adapting to the active ingredients. Minor shedding can begin around now.', iconKey: 'rhythm', tip: 'Early shedding signals weak telogen hairs making way for stronger strands.' },
+  { week: 3, title: 'Shedding Window', message: 'Noticeable hair fall in week 3 is a normal, documented part of the renewal cycle—do not stop.', iconKey: 'cycle', tip: 'Think of it like pruning: weak strands release so healthier follicles can cycle forward.' },
+  { week: 4, title: 'Past the Hump', message: 'Initial shedding typically tapers off around week 4. Stay steady with every dose.', iconKey: 'shield', tip: 'If elevated shedding persists beyond week 5, check in with our specialist chat.' },
+  { week: 6, title: 'Subsurface Work', message: 'Hair grows roughly 1 cm per month. Follicles are strengthening beneath the surface.', iconKey: 'clock', tip: 'Take a progress photo today and compare it side-by-side with Day 1.' },
+  { week: 8, title: 'First Signals', message: 'Many customers begin spotting reduced drain fall and fine baby hairs around week 8.', iconKey: 'seed', tip: 'Check your pillow and shower drain—less loose hair is your earliest positive indicator.' },
+  { week: 10, title: 'Momentum Building', message: 'Follicles are actively responding. Keep daily adherence above 85%.', iconKey: 'trend', tip: 'Consistency compounds fastest right here—avoid skipping doses on busy weekends.' },
+  { week: 12, title: 'Visible Progress', message: 'This is the milestone where most men see measurable improvements in density and fullness.', iconKey: 'check', tip: 'Review your Week 1 baseline photo against today to appreciate the cumulative change.' },
+  { week: 16, title: 'Strong Baseline', message: 'Hair feels noticeably stronger and thicker. Maintain continuity to protect your gains.', iconKey: 'check', tip: 'Set your refill schedule below so your supply never lapses between cycles.' }
 ];
 
 function initProgressRing() {
-  // Add SVG gradient definition
   const svg = document.querySelector('.progress-ring');
   if (!svg) return;
-  
+
   const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
   const gradient = document.createElementNS('http://www.w3.org/2000/svg', 'linearGradient');
   gradient.setAttribute('id', 'progressGradient');
@@ -249,68 +312,69 @@ function initProgressRing() {
   gradient.setAttribute('y1', '0%');
   gradient.setAttribute('x2', '100%');
   gradient.setAttribute('y2', '100%');
-  
+
   const stop1 = document.createElementNS('http://www.w3.org/2000/svg', 'stop');
   stop1.setAttribute('offset', '0%');
-  stop1.setAttribute('stop-color', '#6366f1');
-  
+  stop1.setAttribute('stop-color', '#1D4B3A');
+
   const stop2 = document.createElementNS('http://www.w3.org/2000/svg', 'stop');
   stop2.setAttribute('offset', '100%');
-  stop2.setAttribute('stop-color', '#8b5cf6');
-  
+  stop2.setAttribute('stop-color', '#B86A42');
+
   gradient.appendChild(stop1);
   gradient.appendChild(stop2);
   defs.appendChild(gradient);
   svg.insertBefore(defs, svg.firstChild);
-  
-  // Set gradient on fill circle
+
   document.getElementById('progressRingFill').setAttribute('stroke', 'url(#progressGradient)');
-  
   updateJourney(1);
 }
 
+function jumpToWeek(week) {
+  const slider = document.getElementById('weekSlider');
+  if (slider) {
+    slider.value = week;
+    updateJourney(week);
+  }
+}
+
 function updateJourney(week) {
-  week = parseInt(week);
-  
-  // Update week display
+  week = parseInt(week, 10);
+
   document.getElementById('currentWeekNum').textContent = week;
-  
-  // Update progress ring
+  const chatWeekLabel = document.getElementById('chatWeekLabel');
+  if (chatWeekLabel) chatWeekLabel.textContent = `Week ${week}`;
+
   const percent = Math.min(100, Math.round((week / 16) * 100));
   document.getElementById('progressPercent').textContent = percent + '%';
-  
+
   const ring = document.getElementById('progressRingFill');
-  const circumference = 2 * Math.PI * 85; // r=85
+  const circumference = 2 * Math.PI * 85;
   const offset = circumference - (percent / 100 * circumference);
   ring.style.strokeDashoffset = offset;
-  
-  // Find closest milestone
+
   let milestone = milestones[0];
-  for (let m of milestones) {
+  for (const m of milestones) {
     if (m.week <= week) milestone = m;
     else break;
   }
-  
-  // Update milestone card
-  document.getElementById('milestoneIcon').textContent = milestone.icon;
+
+  document.getElementById('milestoneIcon').innerHTML = milestoneIcons[milestone.iconKey] || milestoneIcons.seed;
   document.getElementById('milestoneTitle').textContent = milestone.title;
   document.getElementById('milestoneMessage').textContent = milestone.message;
   document.querySelector('.tip-text').textContent = milestone.tip;
-  
-  // Update timeline
+
   updateTimeline(week);
-  
-  // Check symptoms
   checkSymptoms();
 }
 
 function initTimeline() {
   const timeline = document.getElementById('journeyTimeline');
   if (!timeline) return;
-  
+
   timeline.innerHTML = milestones.map(m => `
     <div class="timeline-item" data-week="${m.week}">
-      <div class="timeline-dot">${m.icon}</div>
+      <div class="timeline-dot">${m.week}</div>
       <div class="timeline-week">Week ${m.week}</div>
       <div class="timeline-title">${m.title}</div>
       <div class="timeline-desc">${m.message}</div>
@@ -320,12 +384,12 @@ function initTimeline() {
 
 function updateTimeline(currentWeek) {
   document.querySelectorAll('.timeline-item').forEach(item => {
-    const itemWeek = parseInt(item.dataset.week);
+    const itemWeek = parseInt(item.dataset.week, 10);
     item.classList.remove('active', 'completed');
-    
+
     if (itemWeek < currentWeek) {
       item.classList.add('completed');
-    } else if (itemWeek <= currentWeek) {
+    } else if (itemWeek === currentWeek || (currentWeek > itemWeek && itemWeek <= currentWeek)) {
       item.classList.add('active');
     }
   });
@@ -336,52 +400,52 @@ function updateTimeline(currentWeek) {
 // =========================================
 
 function checkSymptoms() {
-  const week = parseInt(document.getElementById('weekSlider').value);
+  const week = parseInt(document.getElementById('weekSlider').value, 10);
   const checked = Array.from(document.querySelectorAll('.symptom-option input:checked')).map(i => i.value);
   const container = document.getElementById('alertsContainer');
   container.innerHTML = '';
-  
+
   if (checked.includes('increased_shedding')) {
-    if (week >= 2 && week <= 4) {
+    if (week >= 1 && week <= 4) {
       container.innerHTML += `
         <div class="alert alert-info">
-          <h5>✅ Shedding is Normal Right Now</h5>
-          <p>Increased shedding in weeks 2–4 is a well-documented part of the treatment cycle. Old, weak hairs are making room for new, stronger growth. This typically subsides by week 5. Think of it like pruning a plant — it looks worse before it gets better!</p>
+          <h5>Shedding Is Expected In Weeks 2–4</h5>
+          <p>Increased shedding right now is a documented phase of follicular renewal. Weak hairs release to clear room for stronger growth and typically settle by week 5.</p>
         </div>
       `;
-    } else if (week > 5) {
+    } else if (week > 4) {
       container.innerHTML += `
         <div class="alert alert-warning">
-          <h5>⚠️ Extended Shedding — Consider Getting Help</h5>
-          <p>If you're still experiencing significant shedding after week 5, we recommend consulting with the Man Matters support team or a dermatologist for personalized guidance. This may indicate a need to adjust your treatment approach.</p>
+          <h5>Extended Shedding — Check With Specialist</h5>
+          <p>If noticeable shedding persists past week 5, consult the Man Matters care team or a dermatologist to review your current stage dosage.</p>
         </div>
       `;
     }
   }
-  
-  if (checked.includes('no_change') && week >= 4 && week <= 8) {
+
+  if (checked.includes('no_change') && week >= 4 && week <= 9) {
     container.innerHTML += `
       <div class="alert alert-info">
-        <h5>⏳ Patience — It's Working Beneath the Surface</h5>
-        <p>Hair grows approximately 1cm per month. The treatment is working on your follicles even though changes aren't visible yet. Most users start seeing noticeable results between weeks 8–12. Take weekly photos to spot subtle improvements that are hard to notice day-to-day.</p>
+        <h5>Subsurface Activity Is Underway</h5>
+        <p>Hair grows roughly 1 cm a month, so weeks 4–8 often feel quiet visually even while follicles strengthen underneath. Compare weekly photos to spot subtle shifts.</p>
       </div>
     `;
   }
-  
+
   if (checked.includes('new_growth')) {
     container.innerHTML += `
       <div class="alert alert-info">
-        <h5>🎉 Great News — New Growth Detected!</h5>
-        <p>Baby hairs are a fantastic sign that the treatment is working! These fine new hairs will gradually thicken over the coming weeks. Keep up your routine — consistency at this stage is crucial for these new hairs to reach their full potential.</p>
+        <h5>New Vellus Growth Detected</h5>
+        <p>Fine baby hairs indicate active follicle response. Maintain daily consistency so these new strands thicken across the coming months.</p>
       </div>
     `;
   }
-  
+
   if (checked.includes('less_shedding')) {
     container.innerHTML += `
       <div class="alert alert-info">
-        <h5>📉 Reduced Shedding — You're On Track!</h5>
-        <p>Less hair shedding is one of the first positive signs. Your treatment is stabilizing your hair follicles and reducing the hair fall cycle. Keep going — fuller, stronger hair is on its way!</p>
+        <h5>Reduced Shedding — On Track</h5>
+        <p>Fewer loose strands in the drain or on your pillow is one of the earliest signs that your hair cycle is stabilizing.</p>
       </div>
     `;
   }
@@ -400,17 +464,70 @@ function updateAdherence() {
   const total = 7;
   const active = document.querySelectorAll('.day-btn.active').length;
   const percent = Math.round((active / total) * 100);
-  
+
   document.getElementById('adherenceFill').style.width = percent + '%';
-  
+
   let message = '';
-  if (percent === 0) message = 'Mark the days you used your kit this week';
-  else if (percent < 50) message = `${percent}% adherence — Try to be more consistent for better results`;
-  else if (percent < 85) message = `${percent}% adherence — Good effort! Aim for 85%+ for optimal results`;
-  else if (percent < 100) message = `${percent}% adherence — Excellent! You're in the sweet spot! 💪`;
-  else message = '100% adherence — Perfect week! Your consistency will pay off! 🏆';
-  
+  if (percent === 0) message = 'Mark the days you completed your routine this week';
+  else if (percent < 50) message = `${percent}% adherence — try anchoring your routine to brushing your teeth`;
+  else if (percent < 85) message = `${percent}% adherence — steady progress; aim for 85%+ for optimal response`;
+  else if (percent < 100) message = `${percent}% adherence — strong consistency in the optimal therapeutic zone`;
+  else message = '100% adherence — full 7/7 week completed';
+
   document.getElementById('adherenceText').textContent = message;
+}
+
+// =========================================
+// REFILL CONTINUITY SCHEDULER
+// =========================================
+
+function initRefillDefaults() {
+  const dateInput = document.getElementById('refillStartDate');
+  if (dateInput && !dateInput.value) {
+    dateInput.value = new Date().toISOString().split('T')[0];
+  }
+}
+
+async function calculateRefillSchedule() {
+  const kitType = document.getElementById('refillKitSelect')?.value || 'Stage 1 Hairfall Kit';
+  const startDate = document.getElementById('refillStartDate')?.value || new Date().toISOString().split('T')[0];
+  const frequency = document.getElementById('refillCadence')?.value || 'monthly';
+  const resultsEl = document.getElementById('refillResults');
+
+  let reminders = [];
+
+  try {
+    const res = await fetch('/api/refill-reminder', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ startDate, kitType, frequency })
+    });
+    if (!res.ok) throw new Error('Refill API error');
+    const data = await res.json();
+    reminders = data.reminders || [];
+  } catch (err) {
+    const start = new Date(startDate);
+    const refillDays = frequency === 'monthly' ? 30 : 60;
+    for (let i = 1; i <= 3; i++) {
+      const due = new Date(start);
+      due.setDate(due.getDate() + refillDays * i);
+      const notify = new Date(due);
+      notify.setDate(notify.getDate() - 5);
+      reminders.push({
+        refillNumber: i,
+        orderBy: notify.toISOString().split('T')[0],
+        expectedDelivery: due.toISOString().split('T')[0]
+      });
+    }
+  }
+
+  resultsEl.classList.remove('hidden');
+  resultsEl.innerHTML = reminders.slice(0, 3).map(r => `
+    <div class="refill-item">
+      <span>Refill #${r.refillNumber} &middot; Order by</span>
+      <strong>${r.orderBy}</strong>
+    </div>
+  `).join('');
 }
 
 // =========================================
@@ -422,27 +539,25 @@ let isWaitingForReply = false;
 async function sendMessage() {
   const input = document.getElementById('chatInput');
   const message = input.value.trim();
-  
+
   if (!message || isWaitingForReply) return;
-  
-  // Add user message
+
   addChatMessage(message, 'user');
   input.value = '';
   autoResize(input);
-  
-  // Show typing indicator
+
   isWaitingForReply = true;
   document.getElementById('sendBtn').disabled = true;
   const typingId = showTypingIndicator();
-  
+
   try {
     const res = await fetch('/api/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ 
+      body: JSON.stringify({
         message,
         context: {
-          currentWeek: parseInt(document.getElementById('weekSlider')?.value || 1)
+          currentWeek: parseInt(document.getElementById('weekSlider')?.value || 1, 10)
         }
       })
     });
@@ -451,11 +566,9 @@ async function sendMessage() {
     addChatMessage(data.reply, 'bot');
   } catch (err) {
     removeTypingIndicator(typingId);
-    // Offline fallback
-    const reply = getOfflineReply(message);
-    addChatMessage(reply, 'bot');
+    addChatMessage(getOfflineReply(message), 'bot');
   }
-  
+
   isWaitingForReply = false;
   document.getElementById('sendBtn').disabled = false;
 }
@@ -467,8 +580,8 @@ function sendQuickMessage(message) {
 
 function addChatMessage(text, sender) {
   const messagesEl = document.getElementById('chatMessages');
-  const avatar = sender === 'bot' ? '🤖' : '👤';
-  
+  const avatar = sender === 'bot' ? 'M' : 'You';
+
   const msgDiv = document.createElement('div');
   msgDiv.className = `chat-message ${sender}`;
   msgDiv.innerHTML = `
@@ -478,13 +591,12 @@ function addChatMessage(text, sender) {
       <div class="message-time">${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</div>
     </div>
   `;
-  
+
   messagesEl.appendChild(msgDiv);
   messagesEl.scrollTop = messagesEl.scrollHeight;
 }
 
 function formatMessage(text) {
-  // Basic markdown-like formatting
   return text
     .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
     .replace(/\n/g, '<br>');
@@ -493,12 +605,12 @@ function formatMessage(text) {
 function showTypingIndicator() {
   const messagesEl = document.getElementById('chatMessages');
   const id = 'typing-' + Date.now();
-  
+
   const typingDiv = document.createElement('div');
   typingDiv.className = 'chat-message bot';
   typingDiv.id = id;
   typingDiv.innerHTML = `
-    <div class="message-avatar">🤖</div>
+    <div class="message-avatar">M</div>
     <div class="message-content">
       <div class="message-bubble">
         <div class="typing-indicator">
@@ -507,10 +619,10 @@ function showTypingIndicator() {
       </div>
     </div>
   `;
-  
+
   messagesEl.appendChild(typingDiv);
   messagesEl.scrollTop = messagesEl.scrollHeight;
-  
+
   return id;
 }
 
@@ -526,27 +638,27 @@ function autoResize(textarea) {
 
 function getOfflineReply(message) {
   const lower = message.toLowerCase();
-  
+
   if (lower.includes('shed') || lower.includes('falling') || lower.includes('hair fall')) {
-    return "Temporary shedding in weeks 2–4 is completely normal and actually a positive sign! It means the treatment is working — old, weak hairs are making room for new, stronger growth. This typically subsides by week 5. If shedding persists beyond that, I'd recommend reaching out to the Man Matters support team for personalized advice. Stay consistent with your routine! 💪";
+    return 'Temporary shedding in weeks 2–4 is normal and generally indicates follicular turnover: older, weak hairs release to make room for stronger growth. It typically subsides by week 5. If heavy shedding persists beyond that window, consult a Man Matters dermatologist.';
   }
   if (lower.includes('how long') || lower.includes('result') || lower.includes('when')) {
-    return "For Stage 1 Hairfall Kit, most users notice reduced hair fall by weeks 8–10 and visible improvement by week 12–16. Remember, hair grows about 1cm per month, so patience is key! Take weekly photos to track subtle progress that's hard to notice day-to-day. The most important factor is consistency — try not to skip days. 📈";
+    return 'For the Stage 1 Hairfall Kit, most customers notice reduced shedding around weeks 8–10 and visible density improvements between weeks 12–16. Hair grows roughly 1 cm per month, so tracking weekly photos helps reveal gradual progress.';
   }
   if (lower.includes('stage') || lower.includes('which kit') || lower.includes('assess')) {
-    return "Use our Stage Assessment tool (the Assessment tab) to determine your hair loss stage. Answer the 5 quick questions honestly, and we'll recommend the right kit for your situation. Each stage has a specifically formulated kit — using the wrong one means either under-treating or over-treating. Getting the right stage match is crucial for best results! 🎯";
+    return 'Open the Assessment tab to complete our five-question intake. Matching the right stage ensures you neither under-treat moderate thinning nor over-treat early hair fall.';
   }
   if (lower.includes('side effect') || lower.includes('safe')) {
-    return "Stage 1 Kit (gummies, shampoo, serum) is generally very well-tolerated with no significant side effects reported. Stages 2 and 3 include Minoxidil and potentially Finasteride, which can have side effects — always consult a dermatologist before starting those. The temporary shedding in weeks 2–4 is not a side effect but a normal part of the treatment cycle. ✅";
+    return 'The Stage 1 Kit (biotin gummies, shampoo, Redensyl serum) is drug-free and well-tolerated. Stage 2 and Stage 3 kits include Minoxidil or Finasteride—always review those with a dermatologist first.';
   }
   if (lower.includes('skip') || lower.includes('miss') || lower.includes('forgot')) {
-    return "Missing a day occasionally won't undo your progress, but consistency is the #1 factor for results. If you find yourself forgetting, try:\n\n1) Setting a daily phone alarm\n2) Keeping products next to something you use daily (like your toothbrush)\n3) Using our built-in adherence tracker in the Journey tab\n\nTry to maintain at least 85% adherence for optimal results! ⏰";
+    return 'Missing an occasional day will not derail your progress, though 85%+ consistency delivers the strongest outcomes. Try pairing your routine with brushing your teeth and logging each day inside the Journey tab.';
   }
   if (lower.includes('diet') || lower.includes('food') || lower.includes('eat')) {
-    return "A balanced diet supports hair health! Focus on:\n\n🥚 **Protein** — eggs, fish, lentils\n🥬 **Iron** — spinach, red meat\n🥜 **Zinc** — nuts, seeds\n🍠 **Biotin** — eggs, sweet potatoes\n🐟 **Omega-3s** — fish, walnuts\n\nStay hydrated, manage stress, and get 7–8 hours of sleep. These lifestyle factors work alongside your kit for the best results. 🥗";
+    return 'Support your topical kit with adequate protein (eggs, lentils, fish), iron (spinach), zinc (nuts and seeds), and omega-3s, alongside 7–8 hours of sleep and stress management.';
   }
-  
-  return "I'm ManeMentor, your AI hair care companion! I can help you with:\n\n🔬 Understanding your hair loss stage\n📊 Tracking your treatment progress\n😟 Managing shedding concerns\n⏰ Optimizing your routine\n💊 Product questions\n\n**Tip:** For full AI-powered responses, add your Groq API key in the .env file. What would you like to know? 🧔";
+
+  return 'I am your ManeMentor Care Specialist. Ask me about stage matching, week 2–4 shedding, expected timelines, nutrition, or building daily consistency.';
 }
 
 // =========================================
@@ -563,4 +675,3 @@ style.textContent = `
   }
 `;
 document.head.appendChild(style);
-
